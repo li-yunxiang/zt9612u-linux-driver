@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# 由 install.sh 安装到 /etc/udev/rules.d/50-zt9612-initrd.rules
+#
+# 仅在 initramfs 阶段生效（initrd 里有 /usr/lib/initrd-release，真实系统没有该文件）：
+# 清空 ZT9612U 光盘模式(350b:f179) 的 USB 设备/接口 MODALIAS，阻止 initrd 的 udev
+# 自动加载 usb-storage → 不生成假 CD-ROM /dev/sr0 → 不触发其 SCSI 超时 + USB 复位循环
+# （实测卡 dracut-initqueue 约 43 秒，把 initrd 从 ~5 秒拖到 48 秒）。
+# 进入真实系统后本规则不匹配：系统 udev 照常加载 usb-storage，
+# 再由 99-zt9612-autoswitch.rules 执行 eject /dev/sr0 切到网卡模式(350b:9612)。
+#
+# 规则必须排在 60-cdrom_id.rules / 80-drivers.rules 之前（故名 50-）。
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="350b", ATTRS{idProduct}=="f179", TEST=="/usr/lib/initrd-release", ENV{MODALIAS}=""
