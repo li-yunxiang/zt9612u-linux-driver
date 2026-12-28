@@ -41,8 +41,8 @@ USB Wi‑Fi 6 网卡 ZT9612U（USB ID `350b:9612`，光盘模式 `350b:f179`）�
 ## 三、安装
 
 ```bash
-unzip zt9612-vht-driver-0.3.4.zip
-cd zt9612-vht-driver
+git clone https://github.com/li-yunxiang/zt9612u-linux-driver.git
+cd zt9612u-linux-driver
 # 1) 先把固件放到 /lib/firmware/zt9612_fw.bin
 sudo bash install.sh
 # 2) 重载驱动（若网卡已插着，重载后会回到光盘模式，约 15–25 秒后 udev 自动切回网卡模式）
